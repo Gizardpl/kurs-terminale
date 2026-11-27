@@ -133,6 +133,33 @@
       }
     },
     {
+      "id": "sprawdzenie-komputera-p06",
+      "opis": "jednoliniowe sprawdzenie programów i ustawień: kolorowe wiersze OK / MISSING / not installed (optional); po git-nazwa i git-email, więc imię i adres są ustawione",
+      "katalog": "dom",
+      "systemy": {
+        "windows": "& { function c($n, $t, $o) { if (& $t) { $s = 'OK'; $k = 'Green' } elseif ($o) { $s = 'not installed'; $k = 'Yellow'; $n += ' (optional)' } else { $s = 'MISSING'; $k = 'Red' }; Write-Host ('{0,-14}' -f $s) -ForegroundColor $k -NoNewline; Write-Host \" $n\" }; $g = [bool](Get-Command git -ErrorAction SilentlyContinue); c 'Git' { $g }; c 'Git name and email' { $g -and (git config --global user.name) -and (git config --global user.email) }; c 'Git links' { $g -and ((git config --get core.symlinks) -eq 'true') }; c 'Node' { [bool](Get-Command node -ErrorAction SilentlyContinue) }; c 'PowerShell 7' { [bool](Get-Command pwsh -ErrorAction SilentlyContinue) }; c 'Developer Mode' { (Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock' -ErrorAction SilentlyContinue).AllowDevelopmentWithoutDevLicense -eq 1 }; c 'Long paths' { (Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem' -ErrorAction SilentlyContinue).LongPathsEnabled -eq 1 }; c 'Python' { [bool](Get-Command py -ErrorAction SilentlyContinue) -or [bool](Get-Command python -ErrorAction SilentlyContinue | Where-Object { $_.Source -notlike '*\\WindowsApps\\*' }) } $true }",
+        "macos": "( c(){ if eval \"$2\" >/dev/null 2>&1; then printf '\\033[32m%-14s\\033[0m %s\\n' 'OK' \"$1\"; elif [ -n \"$3\" ]; then printf '\\033[33m%-14s\\033[0m %s (optional)\\n' 'not installed' \"$1\"; else printf '\\033[31m%-14s\\033[0m %s\\n' 'MISSING' \"$1\"; fi; }; c 'Git' 'xcode-select -p && git --version'; c 'Git name and email' 'xcode-select -p && git config --global user.name && git config --global user.email'; c 'Node' 'command -v node && node --version'; c 'Python' 'p=$(command -v python3) && { [ \"$p\" != /usr/bin/python3 ] || xcode-select -p; } && python3 --version' optional )"
+      }
+    },
+    {
+      "id": "powershell7-winget-p06",
+      "opis": "instalacja PowerShella 7 przez winget, bez dodatkowych przełączników (wyjście winget, w tym pytanie o umowy źródła przy pierwszym użyciu)",
+      "katalog": "dom",
+      "limitS": 600,
+      "systemy": {
+        "windows": "winget install --id Microsoft.PowerShell --source winget"
+      }
+    },
+    {
+      "id": "ping-p06",
+      "opis": "ping -c 4 example.com (komenda z wieloma wierszami wyniku)",
+      "katalog": "dom",
+      "limitS": 60,
+      "systemy": {
+        "macos": "ping -c 4 example.com"
+      }
+    },
+    {
       "id": "claude-mcp-pomoc",
       "opis": "claude mcp add --help (bez podłączania serwera)",
       "katalog": "projekt",
